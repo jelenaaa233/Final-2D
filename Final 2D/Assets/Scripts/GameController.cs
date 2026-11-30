@@ -12,6 +12,8 @@ public class GameController : MonoBehaviour
     // Add a member variable that's a LIST (or ARRAY) of all of the objects
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
+    [SerializeField] private List<GameObject> _requiredItems;
+    [SerializeField] private int _requiredItemCount = 3;
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -25,10 +27,34 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Tell the HUD what the required items are.
+        GenerateRequiredItems();
+        
+        _hud.SetRequiredItems(_requiredItems);
     }
 
     // ------------------------------------------------------------------------
     // You don't need to code in this method :)
+
+    private void GenerateRequiredItems()
+    {
+        Kickable[] allItems = FindObjectsByType<Kickable>(FindObjectsSortMode.None);
+
+        List<Kickable> availableItems = new List<Kickable>(allItems);
+
+        _requiredItems = new List<GameObject>();
+
+        int count = Mathf.Min(_requiredItemCount, availableItems.Count);
+
+        for (int i = 0; i < count; i++)
+        {
+            int index = Random.Range(0, availableItems.Count);
+
+            _requiredItems.Add(availableItems[index].gameObject);
+
+            availableItems.RemoveAt(index);
+        }
+    }
+
     private void Update()
     {
         if (_runGame)
@@ -74,8 +100,13 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Calculate the player's total points.
+        int finalPoints = _commonPoints
+                        + _uncommonPoints * 2
+                        + _rarePoints * 3;
 
         // Tell the GameOverUI.
+        _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, finalPoints);
+
     }
 
     // ------------------------------------------------------------------------
@@ -89,7 +120,7 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     // You will need to ADD PARAMETERS to this method to represent the GameObject
     //  kicked and the rarity of that object.
-    public void Kicked()
+    public void Kicked(GameObject item, Rarity rarity)
     {
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
@@ -97,6 +128,23 @@ public class GameController : MonoBehaviour
         
 
         // Tell the HUD what item was kicked, and how many points we now have.
+        switch (rarity)
+        {
+            case Rarity.Common:
+                _commonPoints++;
+                break;
+
+            case Rarity.Uncommon:
+                _uncommonPoints++;
+                break;
+
+            case Rarity.Rare:
+                _rarePoints++;
+                break;
+        }
+
+        _hud.KickedItem(item);
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
         
     }
 }
