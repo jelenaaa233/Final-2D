@@ -9,6 +9,8 @@ One technical problem I encountered was that the cat could kick, but the items w
 
 Playtest: Xiangyi
 
+I found the game quite challenging, which made it fun and engaging. However, there was no results screen at the end of the game. Adding one would help players understand how well they performed.
+
 Playtest: Lexie
 
 
