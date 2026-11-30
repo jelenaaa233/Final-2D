@@ -5,6 +5,11 @@ table 13:
 
 break-down: https://docs.google.com/document/d/1R4EA6nM4H4N9eVCOL5yd7b_DKLYYtCJnHjEnYstXoxs/edit?tab=t.0
 
+One technical problem I encountered was that the cat could kick, but the items would not fly away. After checking the Console, I found that the _rigidbody reference in the Kickable class was missing. I fixed the Rigidbody2D reference and encountered another error in the Explode() method because I had not created the explosion effect yet. To solve this, I created an empty prefab called ExplosionPlaceholder and assigned it to all kickable items. After testing again, the items disappeared correctly, the checklist updated, and the Console showed no errors.
+
+Playtest: Xiangyi
+
+Playtest: Lexie
 
 
 ### Milestone 2
