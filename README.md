@@ -13,6 +13,7 @@ I found the game quite challenging, which made it fun and engaging. However, the
 
 Playtest: Lexie
 
+I think the difficulty level is well balanced. However, the results screen still displays “##” instead of the actual scores, which might be a bug. I also got stuck a few times, possibly due to collider issues, similar to what I experienced in my own game. Overall, I think the game is well designed and fun to play.
 
 ### Milestone 2
 TODO.
