@@ -16,7 +16,7 @@ public class Player : MonoBehaviour
 
     private bool _facingLeft;
     private bool _isGrounded;
-    private void Start()
+    private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
@@ -104,6 +104,20 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             _isGrounded = false;
+        }
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (contact.normal.y > 0.5f && _rb.linearVelocity.y <= 0f)
+                {
+                    _isGrounded = true;
+                }
+            }
         }
     }
 }
