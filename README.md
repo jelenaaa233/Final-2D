@@ -20,20 +20,20 @@ Playtest: Xiangyi
 I found the game quite challenging, which made it fun and engaging. However, there was no results screen at the end of the game. Adding one would help players understand how well they performed.
 
 #### Report 2
-
 Playtest: Lexie
 
 I think the difficulty level is well balanced. However, the results screen still displays “##” instead of the actual scores, which might be a bug. I also got stuck a few times, possibly due to collider issues, similar to what I experienced in my own game. Overall, I think the game is well designed and fun to play.
 
 ### Milestone 2
 #### Report 1
-
 Playtest: Xinyue Zhang
 
 I really enjoyed Xinyue Zhang's game, and everything worked smoothly. However, the 15-second time limit felt a little too short, as I struggled to reach and kick all the required checklist items even after several attempts. I would suggest increasing the time limit slightly.
 
 #### Report 2
-TODO.
+Playtest: Xiangyi
+
+Compared to Milestone 1, the game has improved significantly and feels much more complete, with no missing information. However, I still found it a little too challenging because there were too many items on the checklist, and some platforms were difficult to jump onto. I would suggest reducing the number of required items or adjusting the platform layout to improve the gameplay experience.
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
